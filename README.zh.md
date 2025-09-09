@@ -24,7 +24,7 @@ OpenDeRisk AI 原生风险智能系统 —— 7\*24H 应用系统AI数字运维�
     </a>
   </p>
 
-[**English**](README.md) | [**简体中文**](README.zh.md) | [**视频教程**](https://www.youtube.com/watch?v=1qDIu-Jwdf0)
+[**English**](README.md) | [**简体中文**](README.zh.md) | [**日本語**](README.ja.md) | [**视频教程**](https://www.youtube.com/watch?v=1qDIu-Jwdf0)
 </div>
 
 
@@ -42,6 +42,9 @@ OpenDeRisk AI 原生风险智能系统 —— 7\*24H 应用系统AI数字运维�
 <p align="left">
   <img src="./assets/arch_zh.png" width="100%" />
 </p>
+
+#### 介绍文档
+- [OpenDerisk DeepWiki文档](https://deepwiki.com/derisk-ai/OpenDerisk)
 
 采用多Agent架构，目前代码中主要实现了绿色部分部分，告警感知采用的是微软开源的[OpenRCA数据集](https://github.com/microsoft/OpenRCA), 数据集的大小解压后在26G左右，我们实现在26G的数据集合上，通过多Agent协同，Code-Agent动态写代码来进行最终根因的分析诊断。
 
@@ -73,17 +76,16 @@ OpenDeRisk AI 原生风险智能系统 —— 7\*24H 应用系统AI数字运维�
     --extra "storage_oss2" \
     --extra "client"  \
     --extra "ext_base"  
-    --index-url=https://pypi.tuna.tsinghua.edu.cn/simple
     ```
   - 配置启动参数
     ```
-    > 配置`derisk-proxy-deepseek.toml`文件中相关的API_KEY, 然后运行下面的命令启动。
+    > 配置`derisk-proxy-aliyun.toml`文件中相关的API_KEY, 然后运行下面的命令启动。
     > 也可参考 `derisk-proxy-aliyun.toml` 文件中的配置使用全阿里云模型和oss方案
     > ** 注意 ** 最好在全新的环境下启动0.2版本，不然可能被0.1旧数据影响导致启动失败.
     ```
   - 启动服务
     ```
-    uv run python packages/derisk-app/src/derisk_app/derisk_server.py --config configs/derisk-proxy-deepseek.toml
+    uv run python packages/derisk-app/src/derisk_app/derisk_server.py --config configs/derisk-proxy-aliyun.toml
     ```
   - 服务访问
     > 打开浏览器访问 [`http://localhost:7777`](http://localhost:7777)
