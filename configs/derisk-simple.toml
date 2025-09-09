@@ -8,10 +8,13 @@ encrypt_key = "your_secret_key"
 [service.web]
 host = "0.0.0.0"
 port = 7777
+enable_mcp_gateway = "True"
+main_app_code = "ai_sre"
 
 [service.web.database]
 type = "sqlite"
 path = "pilot/meta_data/derisk.db"
+
 [service.model.worker]
 host = "127.0.0.1"
 
@@ -20,21 +23,29 @@ host = "127.0.0.1"
 type = "chroma"
 persist_path = "pilot/data"
 
-# Model Configurations
+# Model Configurations - 只配置硅基流动的模型
 [models]
-[[models.llms]]
-name = "Qwen/Qwen2.5-Coder-32B-Instruct"
-provider = "proxy/siliconflow"
-api_key = "${env:SILICONFLOW_API_KEY}"
 
+# 主要对话模型 - DeepSeek V3.1 (硅基流动)
+[[models.llms]]
+name = "deepseek-v3.1"
+provider = "proxy/openai"
+api_url = "https://api.siliconflow.cn/v1/chat/completions"
+api_key = "${env:SILICONFLOW_API_KEY}"
+model = "deepseek-ai/DeepSeek-V3.1"
+
+# 备用对话模型 - Qwen2.5 (硅基流动)
+[[models.llms]]
+name = "Qwen2.5-Coder-32B"
+provider = "proxy/openai"
+api_url = "https://api.siliconflow.cn/v1/chat/completions"
+api_key = "${env:SILICONFLOW_API_KEY}"
+model = "Qwen/Qwen2.5-Coder-32B-Instruct"
+
+# 嵌入模型 (硅基流动)
 [[models.embeddings]]
 name = "BAAI/bge-large-zh-v1.5"
 provider = "proxy/openai"
 api_url = "https://api.siliconflow.cn/v1/embeddings"
 api_key = "${env:SILICONFLOW_API_KEY}"
-
-[[models.rerankers]]
-type = "reranker"
-name = "BAAI/bge-reranker-v2-m3"
-provider = "proxy/siliconflow"
-api_key = "${env:SILICONFLOW_API_KEY}"
+model = "BAAI/bge-large-zh-v1.5" 

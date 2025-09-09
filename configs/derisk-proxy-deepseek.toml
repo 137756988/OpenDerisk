@@ -37,6 +37,14 @@ provider = "proxy/deepseek"
 api_key = "${env:DEEPSEEK_API_KEY}"
 backend = "deepseek-chat"
 
+# 添加硅基流动的deepseek-v3.1模型配置-20250901增加
+[[models.llms]]
+name = "deepseek-v3.1"
+provider = "proxy/openai"  # 硅基流动兼容OpenAI格式
+api_url = "https://api.siliconflow.cn/v1/chat/completions"  # 硅基流动API地址
+api_key = "${env:SILICONFLOW_API_KEY}"  # 使用硅基流动的API密钥
+model = "deepseek-ai/DeepSeek-V3.1"  # 硅基流动的deepseek-v3.1模型名称
+
 [[models.embeddings]]
 name = "BAAI/bge-large-zh-v1.5"
 provider = "proxy/openai"

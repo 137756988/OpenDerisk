@@ -1,0 +1,46 @@
+[system]
+language = "${env:DERISK_LANG:-zh}"
+api_keys = []
+encrypt_key = "your_secret_key"
+
+[service.web]
+host = "0.0.0.0"
+port = 7777
+enable_mcp_gateway = "True"
+main_app_code = "ai_sre"
+
+[service.web.database]
+type = "sqlite"
+path = "pilot/meta_data/derisk.db"
+
+[service.model.worker]
+host = "127.0.0.1"
+
+[rag.storage]
+[rag.storage.vector]
+type = "chroma"
+persist_path = "pilot/data"
+
+[models]
+
+# 使用已验证工作的 proxy/openai + SiliconFlow API
+# 关键修复：name字段必须使用实际的模型名称
+[[models.llms]]
+name = "deepseek-ai/DeepSeek-V3"
+provider = "proxy/openai"
+api_base = "https://api.siliconflow.cn/v1"
+api_key = "${env:SILICONFLOW_API_KEY}"
+
+[[models.llms]]
+name = "Qwen/Qwen2.5-7B-Instruct"
+provider = "proxy/openai"
+api_base = "https://api.siliconflow.cn/v1"
+api_key = "${env:SILICONFLOW_API_KEY}"
+
+# Embedding模型 - 修复name字段并指定api_url
+[[models.embeddings]]
+name = "BAAI/bge-large-zh-v1.5"
+provider = "proxy/openai"
+api_base = "https://api.siliconflow.cn/v1"
+api_url = "https://api.siliconflow.cn/v1/embeddings"
+api_key = "${env:SILICONFLOW_API_KEY}" 
