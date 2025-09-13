@@ -36,7 +36,7 @@
           "param_description": "模型选项",
           "param_render_type": "select",
           "param_type_options": null,
-          "param_default_value": "deepseek-r1"
+          "param_default_value": "deepseek-ai/DeepSeek-R1"
         }
       ]
     },
@@ -44,8 +44,8 @@
     "llm_config": {
       "llm_strategy": "priority",
       "llm_strategy_value": [
-        "deepseek-r1",
-        "QwQ-32B"
+        "deepseek-ai/DeepSeek-R1",
+        "deepseek-ai/DeepSeek-V3"
       ]
     },
     "system_prompt_template": null,

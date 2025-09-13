@@ -18,9 +18,9 @@ echo "✅ 检测到硅基流动API密钥: ${SILICONFLOW_API_KEY:0:8}..."
 echo ""
 
 echo "🚀 启动OpenDeRisk服务..."
-echo "📋 使用配置文件: configs/derisk-siliconflow.toml"
+echo "📋 使用配置文件: configs/derisk-siliconflow-working.toml"
 echo "🌐 访问地址: http://localhost:7777"
-echo "🤖 可用模型: deepseek-v3.1, Qwen2.5-Coder-32B, glm-4-9b-chat"
+echo "🤖 可用模型: deepseek-v3, deepseek-r1"
 echo ""
 
 # 启动服务

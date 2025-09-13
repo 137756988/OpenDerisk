@@ -16,8 +16,8 @@
     "llm_config": {
       "llm_strategy": "priority",
       "llm_strategy_value": [
-        "Kimi-K2-Instruct",
-        "deepseek-r1"
+        "deepseek-ai/DeepSeek-V3",
+        "deepseek-ai/DeepSeek-R1"
       ]
     },
     "layout": {
@@ -46,8 +46,8 @@
     "llm_config": {
       "llm_strategy": "priority",
       "llm_strategy_value": [
-        "deepseek-v3",
-        "deepseek-r1"
+        "deepseek-ai/DeepSeek-R1",
+        "deepseek-ai/DeepSeek-V3"
       ]
     },
     "layout": {
@@ -76,7 +76,7 @@
     "llm_config": {
       "llm_strategy": "priority",
       "llm_strategy_value": [
-        "deepseek-r1"
+        "deepseek-ai/DeepSeek-R1"
       ]
     },
     "layout": {
@@ -106,7 +106,7 @@
     "llm_config": {
       "llm_strategy": "priority",
       "llm_strategy_value": [
-        "deepseek-r1"
+        "deepseek-ai/DeepSeek-R1"
       ]
     },
     "layout": {
@@ -191,9 +191,8 @@
         "llm_config": {
             "llm_strategy": "priority",
             "llm_strategy_value": [
-                "Kimi-k2",
-                "deepseek-r1",
-                "qwen-plus"
+                "deepseek-ai/DeepSeek-R1",
+                "deepseek-ai/DeepSeek-V3"
             ]
         },
         "layout": {
@@ -247,8 +246,8 @@
         "llm_config": {
             "llm_strategy": "priority",
             "llm_strategy_value": [
-                "deepseek-r1",
-                "qwen-plus"
+                "deepseek-ai/DeepSeek-R1",
+                "deepseek-ai/DeepSeek-V3"
             ]
         },
         "layout": {
@@ -343,8 +342,8 @@
         "llm_config": {
             "llm_strategy": "priority",
             "llm_strategy_value": [
-                "deepseek-r1",
-                "qwen-plus"
+                "deepseek-ai/DeepSeek-R1",
+                "deepseek-ai/DeepSeek-V3"
             ]
         },
         "layout": {

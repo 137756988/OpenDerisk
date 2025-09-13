@@ -52,3 +52,6 @@ mock2.json
 mock3.json
 .node
 package-lock.json
+
+# data
+/pilot/datasets

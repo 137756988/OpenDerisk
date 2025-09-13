@@ -26,6 +26,12 @@ persist_path = "pilot/data"
 # 使用已验证工作的 proxy/openai + SiliconFlow API
 # 关键修复：name字段必须使用实际的模型名称
 [[models.llms]]
+name = "deepseek-ai/DeepSeek-R1"
+provider = "proxy/openai"
+api_base = "https://api.siliconflow.cn/v1"
+api_key = "${env:SILICONFLOW_API_KEY}"
+
+[[models.llms]]
 name = "deepseek-ai/DeepSeek-V3"
 provider = "proxy/openai"
 api_base = "https://api.siliconflow.cn/v1"
